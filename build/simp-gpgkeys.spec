@@ -1,7 +1,50 @@
+%{lua:
+--
+-- When building the RPM, declare macro 'pup_module_info_dir' with the path to
+-- the top-level project directory.  This directory should contain the
+-- following items:
+--   * 'build' directory
+--   * 'README.md' file
+--
+package_release = '1'
+local potential_src_dirs = {
+  rpm.expand('%{pup_module_info_dir}'),
+  rpm.expand('%{_sourcedir}'),
+  posix.getcwd(),
+}
+local src_dir = "\0"
+
+for _k,dir in pairs(potential_src_dirs) do
+  if (posix.stat(dir .. '/build', 'type') == 'directory') and (posix.stat(dir .. '/README.md', 'type') == 'regular') then
+    src_dir = dir
+    break
+  end
+end
+
+if src_dir == "\0" then
+  error(
+    "FATAL: Cannot determine RPM project's src_dir!\n" ..
+    "\t* Paths tried: '" .. table.concat(potential_src_dirs, "', '") .."\n" ..
+    "\t* PROTIP: Declare macro %pup_module_info_dir\n"
+  )
+end
+
+-- Snag the RPM-specific items out of the 'build/rpm_metadata' directory
+rel_file = (io.open(src_dir .. "/build/rpm_metadata/release", "r") or io.open(src_dir .. "/release", "r"))
+if rel_file then
+  for line in rel_file:lines() do
+    if not (line:match("^%s*#") or line:match("^%s*$")) then
+      package_release = line
+      break
+    end
+  end
+end
+}
+
 Summary: GPGKEYS
 Name: simp-gpgkeys
-Version: 4.0.2
-Release: 1%{?dist}
+Version: 4.0.3
+Release: %{lua: print(package_release)}%{?dist}
 License: Public Domain
 Group: Applications/System
 Source: %{name}-%{version}-%{release}.tar.gz
@@ -100,6 +143,10 @@ if [ -d '/var/www/yum/SIMP' ]; then
 fi
 
 %changelog
+* Sun Dec 06 2026 Steven Pritchard <steve@sicura.us> - 4.0.3-1
+- Use the release number from `build/rpm_metadata/release`, so RPM rebuilds
+  get a new release instead of replacing the published RPMs
+
 * Fri Dec 04 2026 Steven Pritchard <steve@sicura.us> - 4.0.2-1
 - Fix the RPM build. 4.0.1 was never built, because the spec still
   copied the removed RPM-GPG-KEY-SICURA-CE-RELEASE key; 4.0.2 is the
