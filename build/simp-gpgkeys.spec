@@ -43,18 +43,14 @@ end
 
 Summary: GPGKEYS
 Name: simp-gpgkeys
-Version: 4.0.3
+Version: 5.0.0
 Release: %{lua: print(package_release)}%{?dist}
 License: Public Domain
 Group: Applications/System
 Source: %{name}-%{version}-%{release}.tar.gz
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-buildroot
 Buildarch: noarch
-%if 0%{?rhel} > 7
-Recommends: puppet-agent
-%else
-Requires: puppet-agent
-%endif
+Recommends: openvox-agent
 
 Prefix: %{_datadir}/simp/GPGKEYS
 
@@ -77,7 +73,6 @@ mkdir -p %{buildroot}/%{prefix}
 
 # Now install the files.
 cp GPGKEYS/RPM-GPG-KEY-openvox %{buildroot}/%{_sysconfdir}/pki/rpm-gpg
-cp GPGKEYS/RPM-GPG-KEY-puppet* %{buildroot}/%{_sysconfdir}/pki/rpm-gpg
 cp GPGKEYS/RPM-GPG-KEY-SIMP* %{buildroot}/%{_sysconfdir}/pki/rpm-gpg
 cp GPGKEYS/* %{buildroot}/%{prefix}
 
@@ -143,6 +138,19 @@ if [ -d '/var/www/yum/SIMP' ]; then
 fi
 
 %changelog
+* Wed Dec 09 2026 Steven Pritchard <steve@sicura.us> - 5.0.0-1
+- BREAKING: Remove the Puppet keys RPM-GPG-KEY-puppet,
+  RPM-GPG-KEY-puppet-20250406 and RPM-GPG-KEY-puppetlabs. SIMP 7 uses
+  OpenVox, whose key is RPM-GPG-KEY-openvox. After the upgrade, a SIMP
+  server no longer serves the Puppet keys from /var/www/yum/SIMP/GPGKEYS.
+- BREAKING: Replace RPM-GPG-KEY-PGDG-94 with RPM-GPG-KEY-PGDG, the key
+  that signs the current PostgreSQL (PGDG) RPM repositories for EL8, EL9
+  and EL10 (fingerprint D4BF 08AE 67A0 B4C7 A1DB  CCD2 40BC A2B4 08B4 0D20)
+- Update RPM-GPG-KEY-CentOS-8 and RPM-GPG-KEY-redhat-release to their
+  upstream copies with SHA-256 self-signatures. The keys are unchanged,
+  but EL10's rpm now imports them.
+- Recommend openvox-agent instead of puppet-agent
+
 * Sun Dec 06 2026 Steven Pritchard <steve@sicura.us> - 4.0.3-1
 - Use the release number from `build/rpm_metadata/release`, so RPM rebuilds
   get a new release instead of replacing the published RPMs

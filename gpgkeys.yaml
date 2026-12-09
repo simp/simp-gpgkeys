@@ -2,7 +2,7 @@
 :CentOS-8:
   :name: RPM-GPG-KEY-CentOS-8
   :fingerprint: 99DB 70FA E1D7 CE22 7FB6  4882 05B5 55B3 8483 C65D
-  :source_url: https://www.centos.org/keys/RPM-GPG-KEY-CentOS-Official
+  :source_url: https://www.centos.org/keys/RPM-GPG-KEY-CentOS-Official-SHA256
 :EPEL-8:
   :name: RPM-GPG-KEY-EPEL-8
   :fingerprint: 94E2 79EB 8D8F 25B2 1810  ADF1 21EA 45AB 2F86 D6A1
@@ -15,30 +15,18 @@
   :name: RPM-GPG-KEY-EPEL-10
   :fingerprint: 7D8D 15CB FC4E 6268 8591  FB26 33D9 8517 E37E D158
   :source_url: https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10
-:PGDG-94:
-  :name: RPM-GPG-KEY-PGDG-94
-  :fingerprint: 68C9 E2B9 1A37 D136 FE74  D176 1F16 D2E1 442D F0F8
-  :source_url: https://apt.postgresql.org/pub/repos/yum/RPM-GPG-KEY-PGDG-94
+:PGDG:
+  :name: RPM-GPG-KEY-PGDG
+  :fingerprint: D4BF 08AE 67A0 B4C7 A1DB  CCD2 40BC A2B4 08B4 0D20
+  :source_url: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL
 :openvox:
   :name: RPM-GPG-KEY-openvox
   :fingerprint: 0E26 4299 8700 2418 F951  3F2A 5FB9 99C2 D62F F3D9
   :source_url: https://yum.voxpupuli.org/GPG-KEY-openvox.pub
-:puppet:
-  :name: RPM-GPG-KEY-puppet
-  :fingerprint: 6F6B 1550 9CF8 E59E 6E46  9F32 7F43 8280 EF8D 349F
-  :source_url: https://yum.puppetlabs.com/RPM-GPG-KEY-puppet
-:puppet-20250406:
-  :name: RPM-GPG-KEY-puppet-20250406
-  :fingerprint: D681 1ED3 ADEE B844 1AF5  AA8F 4528 B6CD 9E61 EF26
-  :source_url: https://yum.puppet.com/RPM-GPG-KEY-puppet-20250406
-:puppetlabs:
-  :name: RPM-GPG-KEY-puppetlabs
-  :fingerprint: 47B3 20EB 4C7C 375A A9DA  E1A0 1054 B7A2 4BD6 EC30
-  :source_url: https://yum.puppetlabs.com/RPM-GPG-KEY-puppetlabs
 :redhat-release:
   :name: RPM-GPG-KEY-redhat-release
   :fingerprint: 567E 347A D004 4ADE 55BA  8A5F 199E 2F91 FD43 1D51
-  :source_url: https://www.redhat.com/security/data/fd431d51.txt
+  :source_url: https://access.redhat.com/security/data/fd431d51.txt
 :SIMP-7:
   :name: RPM-GPG-KEY-SIMP-7
   :fingerprint: 9009 9AA7 6586 505C D312  674A D5D4 4528 71FB 0046
